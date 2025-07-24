@@ -54,5 +54,7 @@ if __name__ == '__main__':
             df: pd.DataFrame = pd.read_csv(dataset)
         df.fillna(0, inplace=True)
         describe(df)
+        # official pandas.describe()
+        print(df.describe())
     except Exception as e:
         print(e)
