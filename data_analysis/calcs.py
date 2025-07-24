@@ -26,14 +26,14 @@ def iqr(data: list[float]) -> float:
     return topq(data) - botq(data)
 
 def skew(data: list[float]) -> float:
-    return (mean(data) - median(data)) / std(data)
+    return (3 *(mean(data) - median(data))) / std(data)
 
 def kurt(data: list[float]) -> float:
     m = mean(data)
-    return ((sum(x - m for x in data) ** 4) / len(data)) / (std(data) ** 4)
+    return ((sum((x - m) ** 4 for x in data)) / len(data)) / (std(data) ** 4)
 
-def missv(data: list[float]) -> float:
-    return (mean(data * len(data))) - sum(data)
+# def missv(data: list[float]) -> float:
+#     return (mean(data * len(data))) - sum(data)
 
-def missp(data: list[float]) -> float:
-    return (len(data) / 10) * missv(data)
+# def missp(data: list[float]) -> float:
+#     return (len(data) / 10) * missv(data)
