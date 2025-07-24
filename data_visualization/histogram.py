@@ -1,15 +1,13 @@
+import sys
 import matplotlib.pyplot as plt
-import numpy as np
-import random
+import pandas as pd
 
-def histogram():
-    values = np.random.randn(1000) * 15 + 100
-    houses = [random.choice(['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin']) for _ in range(1000)]
 
-    data_0 = [values[i] for i, cat in enumerate(houses) if cat == 'Gryffindor']
-    data_1 = [values[i] for i, cat in enumerate(houses) if cat == 'Hufflepuff']
-    data_2 = [values[i] for i, cat in enumerate(houses) if cat == 'Ravenclaw']
-    data_3 = [values[i] for i, cat in enumerate(houses) if cat == 'Slytherin']
+def histogram(df: pd.DataFrame, course: str) -> None:
+    data_0 = df[df['Hogwarts House'] == 'Gryffindor'][course].dropna()
+    data_1 = df[df['Hogwarts House'] == 'Hufflepuff'][course].dropna()
+    data_2 = df[df['Hogwarts House'] == 'Ravenclaw'][course].dropna()
+    data_3 = df[df['Hogwarts House'] == 'Slytherin'][course].dropna()
 
     fig, ax = plt.subplots(figsize=(12, 7))
 
@@ -20,13 +18,31 @@ def histogram():
 
     ax.hist(data_to_plot, bins=30, stacked=True, color=colors, label=labels)
 
-    ax.set_title('Test')
-    ax.set_xlabel('Value')
-    ax.set_ylabel('Frequency')
+    ax.set_title(f"Distribution of scores for {course}")
+    ax.set_xlabel(f"{course} scores")
+    ax.set_ylabel('Number of students')
     ax.legend(title='Houses')
 
     plt.tight_layout()
     plt.show()
 
 if __name__ == '__main__':
-    histogram()
+    try:
+        args: list[str] = sys.argv[1:]
+        if len(args) != 1:
+            raise Exception(f"Wrong number of args \nExample: {__file__} my_dataset_path.csv")
+
+        with open(args[0], 'r') as dataset:
+            df: pd.DataFrame = pd.read_csv(dataset)
+
+        if 'Hogwarts House' not in df.columns:
+            raise Exception(f"Hogwarts House column not found in dataset\n")
+
+        courses = df.select_dtypes(include=['float64', 'int64']).columns
+        courses_to_plot = [course for course in courses if course != 'Index']
+        
+        for course in courses_to_plot:
+            histogram(df, course)
+
+    except Exception as e:
+        print(e)
