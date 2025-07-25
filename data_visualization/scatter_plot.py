@@ -40,7 +40,7 @@ if __name__ == '__main__':
         if 'Hogwarts House' not in df.columns:
             raise Exception(f"Hogwarts House column not found in dataset\n")
 
-        course1 = 'Arithmancy'
+        course1 = 'Astronomy'
         course2 = 'Defense Against the Dark Arts'
 
         scatter_plot(df, course1, course2)
