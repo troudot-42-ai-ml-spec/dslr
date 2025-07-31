@@ -4,6 +4,7 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
+tmp*.py
 
 # Virtual environment
 virtualenv/
@@ -23,3 +24,4 @@ env/
 thumbs.db
 *.pdf
 *.csv
+*.pkl
