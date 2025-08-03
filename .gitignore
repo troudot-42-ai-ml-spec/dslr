@@ -4,6 +4,7 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
+tmp*.py
 
 # Datasets
 *.csv
@@ -27,3 +28,6 @@ env/
 # OS generated files
 .DS_Store
 thumbs.db
+*.pdf
+*.csv
+*.pkl
