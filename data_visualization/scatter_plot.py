@@ -13,8 +13,8 @@ def scatter_plot(df: pd.DataFrame, course1: str, course2: str) -> None:
 
     fig, ax = plt.subplots(figsize=(12, 7))
 
-    colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
-    labels = ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin']
+    colors = ['#222F5B', '#ECB939', '#2A623D', '#AE0001']
+    labels = ['Gryffindor', 'Slytherin', 'Hufflepuff', 'Ravenclaw']
 
     ax.scatter(data_0[course1], data_0[course2], color=colors[0], label=labels[0])
     ax.scatter(data_1[course1], data_1[course2], color=colors[1], label=labels[1])

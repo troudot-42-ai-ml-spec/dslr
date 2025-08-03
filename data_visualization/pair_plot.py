@@ -13,12 +13,14 @@ def hide_current_axis(*args, **kwds):
 def pair_plot(df: pd.DataFrame) -> None:
     courses = df.select_dtypes(include=['float64', 'int64']).columns.tolist()
     courses_to_plot = [course for course in courses if course != 'Index']
-
+    colors = ['#222F5B', '#ECB939', '#2A623D', '#AE0001']
+    labels = ['Gryffindor', 'Slytherin', 'Hufflepuff', 'Ravenclaw']
     pair_plot = sns.pairplot(
         df,
         vars=courses_to_plot,
         hue='Hogwarts House',
-        palette={'Gryffindor': '#1f77b4', 'Hufflepuff': '#ff7f0e', 'Ravenclaw': '#2ca02c', 'Slytherin': '#d62728'},
+        hue_order=labels,
+        palette=colors,
         plot_kws={'alpha': 0.6, 's': 15, 'edgecolor': 'none'},
         diag_kind='hist',
     )

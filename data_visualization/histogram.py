@@ -3,25 +3,27 @@ import os
 import webbrowser
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 
 
 def histogram(df: pd.DataFrame, course: str, ax: plt.Axes) -> None:
-    data_0 = df[df['Hogwarts House'] == 'Gryffindor'][course].dropna()
-    data_1 = df[df['Hogwarts House'] == 'Hufflepuff'][course].dropna()
-    data_2 = df[df['Hogwarts House'] == 'Ravenclaw'][course].dropna()
-    data_3 = df[df['Hogwarts House'] == 'Slytherin'][course].dropna()
+    colors = ['#222F5B', '#ECB939', '#2A623D', '#AE0001']
+    labels = ['Gryffindor', 'Slytherin', 'Hufflepuff', 'Ravenclaw']
+    sns.histplot(
+        data=df,
+        hue='Hogwarts House',
+        hue_order=labels,
+        x=course,
+        ax=ax,
+        palette=colors,
+        element='step',
+        multiple='dodge'
+    )
 
-    colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
-    labels = ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin']
-
-    data_to_plot = [data_0, data_1, data_2, data_3]
-
-    ax.hist(data_to_plot, bins=30, stacked=True, color=colors, label=labels)
-
-    ax.set_title(f"{course}")
-    ax.set_xlabel(f"Scores")
-    ax.set_ylabel('Number of students')
-    ax.legend(title='Houses')
+    ax.set_title(f'Distribution of {course} Grades by House')
+    ax.set_xlabel('Grades')
+    ax.set_ylabel('Number of Students')
+    ax.legend(title='Houses', labels=labels)
 
 if __name__ == '__main__':
     try:
