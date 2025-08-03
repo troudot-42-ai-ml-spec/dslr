@@ -5,6 +5,9 @@ __pycache__/
 *.pyd
 .Python
 
+# Datasets
+*.csv
+
 # Virtual environment
 virtualenv/
 venv/
