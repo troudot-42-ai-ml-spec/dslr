@@ -12,9 +12,7 @@ OPERATIONS = {'count': calcs.count,
     'max': calcs.max,
     'iqr': calcs.iqr,
     'skew': calcs.skew,
-    'kurt': calcs.kurt,
-    'missv': calcs.missv,
-    'missp': calcs.missp,
+    'kurt': calcs.kurt
 }
 
 def describe(df: pd.DataFrame) -> None:
@@ -56,6 +54,6 @@ if __name__ == '__main__':
         describe(df)
 
         # official pandas.describe()
-        print(df.describe())
+        # print(df.describe())
     except Exception as e:
         print(e)
