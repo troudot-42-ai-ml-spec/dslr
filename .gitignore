@@ -6,6 +6,9 @@ __pycache__/
 .Python
 tmp*.py
 
+# Datasets
+*.csv
+
 # Virtual environment
 virtualenv/
 venv/
@@ -18,6 +21,9 @@ env/
 .ropeproject/
 *.sublime-project
 *.sublime-workspace
+
+# Visualization
+*.pdf
 
 # OS generated files
 .DS_Store
