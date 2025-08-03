@@ -21,6 +21,9 @@ env/
 *.sublime-project
 *.sublime-workspace
 
+# Visualization
+*.pdf
+
 # OS generated files
 .DS_Store
 thumbs.db
