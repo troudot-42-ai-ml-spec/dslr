@@ -1,6 +1,8 @@
 import sys
 import matplotlib.pyplot as plt
 import pandas as pd
+import webbrowser
+import os
 
 
 def scatter_plot(df: pd.DataFrame, course1: str, course2: str) -> None:
@@ -26,7 +28,14 @@ def scatter_plot(df: pd.DataFrame, course1: str, course2: str) -> None:
     ax.legend(title='Houses')
 
     plt.tight_layout()
-    plt.show()
+    output_file = 'scatter_plot.pdf'
+    plt.savefig(output_file)
+    print(f"✅ Pair plot saved to '{output_file}'")
+    try:
+        file_url = 'file://' + os.path.realpath(output_file)
+        webbrowser.open_new_tab(file_url)
+    except Exception as e:
+        print(f"Could not automatically open the file: {e}")
 
 if __name__ == '__main__':
     try:
