@@ -5,6 +5,10 @@ from utils.metrics import log_loss
 from config import ATTRS, BATCH_SIZE, GRADIENT_TYPE, LEARNING_RATE, EPOCHS
 
 class LogisticRegression:
+    epochs: int = EPOCHS
+    learning_rate: float = LEARNING_RATE
+    batch_size: int = BATCH_SIZE
+    gradient_type: int = GRADIENT_TYPE
 
     def __init__(self) -> None:
         """
@@ -14,10 +18,6 @@ class LogisticRegression:
         self.intercept_: float = 0
         self.n_features_in_: int = 0
         self.trained: bool = False
-        self.epochs: int = EPOCHS
-        self.learning_rate: float = LEARNING_RATE
-        self.batch_size: int = BATCH_SIZE
-        self.gradient_type: int = GRADIENT_TYPE
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         """
