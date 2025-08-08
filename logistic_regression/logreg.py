@@ -2,11 +2,9 @@ import pickle
 import numpy as np
 from typing import Self
 from utils.metrics import log_loss
-from config import ATTRS, LEARNING_RATE, EPOCHS
+from config import ATTRS, BATCH_SIZE, GRADIENT_TYPE, LEARNING_RATE, EPOCHS
 
 class LogisticRegression:
-    epochs: int = EPOCHS
-    learning_rate: float = LEARNING_RATE
 
     def __init__(self) -> None:
         """
@@ -16,6 +14,10 @@ class LogisticRegression:
         self.intercept_: float = 0
         self.n_features_in_: int = 0
         self.trained: bool = False
+        self.epochs: int = EPOCHS
+        self.learning_rate: float = LEARNING_RATE
+        self.batch_size: int = BATCH_SIZE
+        self.gradient_type: int = GRADIENT_TYPE
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         """
@@ -38,8 +40,12 @@ class LogisticRegression:
             Performs backward propagation and updates coef_ and fit_intercept_.
         """
         m: int = X.shape[0]
-        w_gradient: np.ndarray = (1/m) * (X.T @ (y_pred - y))
-        b_gradient: float = (1/m) * np.sum(y_pred - y)
+        if self.gradient_type == 3:
+            w_gradient: np.ndarray = (y_pred - y) * X.T
+            b_gradient: float = y_pred - y
+        else:   
+            w_gradient: np.ndarray = (1/m) * (X.T @ (y_pred - y))
+            b_gradient: float = (1/m) * np.sum(y_pred - y)
         self.coef_ -= self.learning_rate * w_gradient
         self.intercept_ -= self.learning_rate * b_gradient
 
@@ -49,12 +55,35 @@ class LogisticRegression:
         """
         if self.trained:
             raise Exception("The actual model has already been trained")
+        m: int = X.shape[0]
         self.n_features_in_ = X.shape[-1]
         self.coef_ = np.zeros([X.shape[-1], 1])
         for i in range(self.epochs):
             print(f"Fit ({model_name}): {i+1}/{self.epochs} epochs", end="\r")
-            pred_y: np.ndarray = self.__forward_propagation(X)
-            self.__backward_propagation(X, y, pred_y)
+            if self.gradient_type == 1:
+                pred_y: np.ndarray = self.__forward_propagation(X)
+                self.__backward_propagation(X, y, pred_y)
+            elif self.gradient_type == 2:
+                indices = np.arange(m)
+                np.random.shuffle(indices)
+                X_shuffled = X[indices]
+                y_shuffled = y[indices]
+                for j in range(0, m, self.batch_size):
+                    X_batch = X_shuffled[j:j + self.batch_size]
+                    y_batch = y_shuffled[j:j + self.batch_size]
+                    pred_y: np.ndarray = self.__forward_propagation(X_batch)
+                    self.__backward_propagation(X_batch, y_batch, pred_y)
+            elif self.gradient_type == 3:
+                indices = np.arange(m)
+                np.random.shuffle(indices)
+                for j in indices:
+                    x_j = X[[j]]
+                    y_j = y[[j]]
+                    pred_y: np.ndarray = self.__forward_propagation(x_j)
+                    self.__backward_propagation(x_j, y_j, pred_y)
+            else:
+                print('❌ Select a supported gradient method in the config.py file.')
+                exit(1)
         print('\n')
         self.trained = True
 
@@ -73,7 +102,7 @@ class LogisticRegression:
                 correct += 1
             else:
                 incorrect += 1
-        score: float = 1-(incorrect/correct)
+        score: float = correct / (correct + incorrect)
         print(f"The accuracy score is: {score:.2%}\t{'👍✨tooning✨👍' if score > 0.98 else '👎'}")
 
     def save_model(self, path: str='model.pkl') -> None:

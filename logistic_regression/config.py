@@ -1,7 +1,9 @@
 from typing import Dict, Set, List
 
-EPOCHS: int = 10000
-LEARNING_RATE: float = 0.01
+EPOCHS: int = 3
+LEARNING_RATE: float = 1
+BATCH_SIZE: int = 64
+GRADIENT_TYPE: int = 3 #1 for Batch, 2 for Mini-Batch, 3 for Stochastic
 
 ATTRS: Set[str] = {'coef_', 'intercept_', 'n_features_in_', 'trained'}
 
